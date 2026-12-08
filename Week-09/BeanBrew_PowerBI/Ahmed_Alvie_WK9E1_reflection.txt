@@ -1,0 +1,19 @@
+1. Why did Dana ask you to clean the data in Power Query instead of Excel?
+
+Power Query saves all the changes in Applied Steps without changing the original Excel file. When new data is added, we can use Refresh to apply the same cleaning steps automatically.
+
+2. What would have happened if you removed the rows containing comp instead of replacing them with 0?
+
+Removing those rows would decrease the number of items sold but wouldn't affect revenue. Replacing comp with 0 is more accurate because customers still received those items for free.
+
+3. Why did the OrderID card first show millions, and why is Count (Distinct) correct?
+
+Power BI added up all the OrderID values instead of counting them. Since an order can appear in multiple rows, Count (Distinct) makes sure each order is only counted once.
+
+4. Why did the months sort alphabetically, and why was MonthNo needed?
+
+Power BI sorted the months alphabetically because the Month Name column was stored as text. By sorting by MonthNo, Power BI sorted the months in chronological order.
+
+5. Why did clicking Hot Coffee change the revenue card?
+
+The Products and Sales tables have a relationship through ProductID. Clicking Hot Coffee filters the sales data to only show revenue from that category.
