@@ -1,0 +1,57 @@
+Task 1.1 - Profile the Source Sheets
+------------------------------------
+DimCategory | Grain: Product Category               | Key Columns: Category ID             | Table Type: Lookup Table 
+
+DimDate     | Grain: Specific Date                  | Key Columns: Date                    | Table Type: Lookup Table 
+
+DimEmployee | Grain: Employee                       | Key Columns: emp_id                  | Table Type: Lookup Table
+
+DimProduct  | Grain: Product                        | Key Columns: Product ID              | Table Type: Lookup Table
+
+DimStore    | Grain: Store                          | Key Columns: store_cd                | Table Type: Lookup Table
+
+FactSales   | Grain: Order Line                     | Key Columns: Order ID, Line Number   | Table Type: Data
+
+FactTargets | Grain: Monthly Sales Target Per Store | Key Columns: Store Code, Month Start | Table Type: Data
+
+
+Prediction
+---------------------
+
+2.3) Predict: the Date table has one row per day, such as 2026-01-02. Will a sale with Order Date Time
+            2026-01-02 07:47 match that row? 
+     Answer: No
+
+3.3) Predict: Targets has a Store Code column, and so does Sales. If you relate them directly, which
+              cardinality will Power BI offer? 
+     Answer: Many to Many
+
+3.4) Predict: Store already filters Sales directly. If Employee also points to Store, how many routes
+              could a filter on Back Bay take to reach Sales?
+     Answer: Two routes. Store to Sales, Store to Employee to Sales
+
+3.5) Predict: what will the card show when you click Kendall Square in the slicer? Write it down, then
+              click it. Try Back Bay and Seaport too.
+     Answer: Unchanged. Product Count: 15
+
+4.2) Predict: in what order will the months appear?
+
+     Answer: Alphabetical order
+
+4.3) Predict: a card adds up a number column by default. What will a card show for Customer Rating? 
+
+     Answer: Sum of Customer Rating
+
+
+Reflection
+-----------
+
+1. A data table contains information that will be used for calculations and analysis. A lookup table contains information that helps us group and filter the data.
+
+2. Sales contains order lines, while Targets contains monthly targets per store. These two have different levels of granularity. We connected the two tables through shared lookup tables to resolve the issue.
+
+3. Product Count stayed at 15 because the filter only reached Sales. Setting every relationship to Both can create multiple filter paths, making it's path unclear.
+
+4. Mobile app sales would have appeared under a blank employee. Replacing null values with E00 helped us identify those sales.
+
+5. Line Total calculates revenue for each order line. Revenue vs Target % needs to be a measure because the totals change depending on the filters applied.
