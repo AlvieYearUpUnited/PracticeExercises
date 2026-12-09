@@ -1,0 +1,165 @@
+1.1: Right tool for the job?
+
+1. Combine January, February and March into one table: 
+
+	Power Query, Append Queries is used for merging data into one table.
+
+2. Make “jt” and “JT” the same person: 
+
+	Power Query, you can clean data with the use of uppercase capitalization.
+
+3. Work out the cost of each line: units × cost per unit: 
+
+	Power Query, you can calculate values by creating custom columns.
+
+4. Keep a permanent record of who changed which delivery and when: 
+
+	Another tool, Power Query does not audit or log changes in terms of user or time.
+
+5. Refuse to load the file at all if a cost cell contains text: 
+
+	Another tool, Power Query does not strictly enforce data types and instead indicates errors.
+
+6. A nightly 40-step, branching job over 50 million rows: 
+
+	Another tool, Power Query does not have the performance and scalability to deal with complex pipelines.
+
+7. Give the columns readable names: 
+
+	Power Query, you can shape data by renaming columns
+
+
+1.2: Where else will you meet Power Query?
+
+Three Other Microsoft Products: Microsoft Excel, Microsoft Power Apps, Microsoft Fabric
+
+Dataflow: Separates data transformation layer from the modeling and visualization layer
+
+
+2.1: Find shortcuts and the data sources
+
+Data Group: Get data, Excel workbook, OneLake catalog, SQL Server, Enter data, Dataverse, Recent sources
+
+Queries Group: Transform data, Refresh
+
+Connectors
+----------
+Database: SQL Server database
+
+Files: Excel Workbook
+
+Web: Web
+
+Microsoft Fabric and Azure: Dataflows, Azure SQL database
+
+Online Services (SaaS): Salesforce Reports
+
+Power Platform: Dataverse
+
+
+2.2: Connect to the deliveries CSV and supplier list
+
+File Origin: 1252 Western European (Windows)
+Delimiter: Comma
+Data Type Detection: Based on first 200 rows
+
+
+2.3: Tour the five regions of the editor
+
+Home: Append Queries
+
+Transform: Detect Data Type
+
+Add Column: Custom Column
+
+View: Query Dependencies
+
+Tools: Start Diagnostics 
+
+Help: Samples 
+
+Right-click commands: Remove, Rename, Change Type, Replace Values
+
+
+--------------
+
+delivery_date: Date
+
+item_code: Whole Number
+
+cost_per_unit: Decimal Number
+
+
+3.2(a)
+
+Prediction: No, changing item_code from Whole Number to Text will not bring back the leading zeros 
+
+
+3.4: Rename and format columns
+
+Before:
+ItemDescription: 19 distinct
+ReceivedBy: 7 distinct
+
+After:
+ItemDescription: 11 distinct
+ReceivedBy: 4 distinct
+
+
+3.5
+
+Prediction: This will cause an error because Changed Type will no longer recognize the column names.
+
+4.2
+
+Prediction:
+	Rows: 143
+	Stores: 3
+	No transformation step needed
+
+
+4.3: Query Folding:
+
+View Native Query: Greyed out
+
+If the source was SQL Server:
+
+Remove columns: Folds
+Filter rows: Folds
+Group by: Folds
+Merge tables: Folds
+Add Index Column: Probably not
+
+SQL Server would be able to perform certain transformations before sending the data to Power BI. The Applied Steps would remain the same, but less data would need to be transferred.
+
+M Code - Deliveries
+
+let
+    Source = Csv.Document(File.Contents("C:\Users\alvieahmed\Documents\PracticeExercises\Week-09\BeanBrew_PowerQuery\Deliveries_Current.csv"),[Delimiter=",", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"delivery_id", type text}, {"line_no", Int64.Type}, {"delivery_date", type date}, {"store_code", type text}, {"supplier_id", type text}, {"item_code", type text}, {"item_desc", type text}, {"units", Int64.Type}, {"unit_size_kg", type number}, {"cost_per_unit", type number}, {"received_by", type text}, {"driver_notes", type text}, {"sys_batch", type text}, {"invoice_ref", type text}}),
+    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"driver_notes", "sys_batch"}),
+    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"delivery_id", "DeliveryID"}, {"line_no", "LineNo"}, {"delivery_date", "DeliveryDate"}, {"store_code", "StoreCode"}, {"supplier_id", "SupplierID"}, {"item_code", "ItemCode"}, {"item_desc", "ItemDescription"}, {"units", "Units"}, {"unit_size_kg", "UnitSizeKg"}, {"cost_per_unit", "CostPerUnit"}, {"received_by", "ReceivedBy"}, {"invoice_ref", "InvoiceRef"}}),
+    #"Trimmed Text" = Table.TransformColumns(#"Renamed Columns",{{"ItemDescription", Text.Trim, type text}}),
+    #"Uppercased Text" = Table.TransformColumns(#"Trimmed Text",{{"ReceivedBy", Text.Upper, type text}}),
+    #"Added Custom" = Table.AddColumn(#"Uppercased Text", "LineCost", each [Units] * [CostPerUnit]),
+    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"LineCost", type number}}),
+    #"Added Custom1" = Table.AddColumn(#"Changed Type1", "TotalKg", each [Units] * [UnitSizeKg]),
+    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom1",{{"TotalKg", type number}}),
+    #"Added Conditional Column" = Table.AddColumn(#"Changed Type2", "SizeBand", each if [TotalKg] >= 20 then "Large" else if [TotalKg] >= 10 then "Medium" else "Small"),
+    #"Changed Type3" = Table.TransformColumnTypes(#"Added Conditional Column",{{"SizeBand", type text}})
+in
+    #"Changed Type3"
+
+
+Reflection Questions
+
+1. Dana saves time using Power Query because it saves all data cleaning and filtering done initially. Using the refresh button, she can automatically have her updated dataset filtered and cleaned. If she edits the CSV in Excel first, she could unintentionally change the data, leading to errors when the data is refreshed in Power Query.
+
+2. Changing the data type to Text didn't bring back the zeros because they were removed in a previous step. This tells me that we should go back to the step that caused the issue and resolve it before moving forward.
+
+3. Each step in the pipeline depended on the result of the previous step. Having a rearrangement caused errors as Changed Type was attempting to make changes to columns that had already been renamed.
+
+4. I would use Remove Other Columns. This would prevent newly added columns from being included with the source and its original columns.
+
+5. Removing columns and filtering rows would both fold in SQL Server. Allowing SQL Server to perform the transformation before sending the data to Power BI would reduce the data transfer size. Keeping an audit log to keep track of who made changes and when should still not be done in Power Query.
