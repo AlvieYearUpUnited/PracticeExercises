@@ -1,0 +1,22 @@
+Syntax QuickQuiz
+
+1. The checkmark button commits the DAX function and creates a measure, calculated column, etc.
+
+2. [ ] always surrounds a column name in a DAX formula.
+
+
+Functions QuickQuiz
+
+1. A function always references a complete column or table.
+
+2. Yes, a formula can contain more than one function by combining them to create a new one.
+
+3. You would use text category functions to concatenate two text strings into one.
+
+Context QuickQuiz
+
+1. The two types of context are filter context and row context.
+
+2. Determines which values to calculate through filters
+
+3. Calculates current row
