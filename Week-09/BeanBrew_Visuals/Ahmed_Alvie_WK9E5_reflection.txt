@@ -1,0 +1,113 @@
+1.1 Choosing Visuals
+
+1. Highest Revenue
+
+Visual: Bar chart
+Fields: StoreName, Total Revenue
+Check: Make sure store names are readable
+
+2. Revenue Over Time
+
+Visual: Line Chart
+Fields: Month, Total Revenue
+Check: Make sure months are in order and readable
+
+3. Revenue by Product Category
+
+Visual: Donut Chart
+Fields: Category, Total Revenue
+Check: Include percentage labels
+
+4. Units Sold vs. Profit Margin
+
+Visual: Scatter chart
+Fields: ProductName, Units Sold, Margin %
+Check: Clearly label both axes
+
+5. Revenue by Product and Store
+
+Visual: Matrix
+Fields: Category, ProductName, StoreName, Total Revenue
+Check: Make sure the values are readable.
+
+6. Store Locations
+
+Visual: Map
+Fields: Latitude, Longitude, StoreName, Total Revenue
+Check: Make sure each location is distinguishable
+
+7. Total Revenue
+
+Visual: Card
+Fields: Total Revenue
+Check: Use a readable font size
+
+8. Revenue vs. Target
+
+Visual: KPI
+Fields: Total Revenue, Revenue Target, Month
+Check: Clearly display actual revenue and target
+
+
+1.2 Prediction
+
+I think Kendall Square will have the lowest weekend revenue considering it is located in an office district. I'd assume most of their customers are office workers who aren't there during the weekends.
+
+
+2.1 Clustered, stacked or 100% stacked?
+
+Highest Total Revenue: Back Bay, easiest seen on stacked column chart
+
+Highest Food Sales: Back Bay, easiest seen on clustered column chart
+
+Most Dependent on Coffee: Kendall Square, easiest seen on 100% stacked column chart
+
+Largest Share of Food: Seaport, easiest seen on 100% stacked column chart
+
+
+2.2 Prediction
+
+I expect February revenue to sit between January and March. If it doesn't, one possible reason could be due to February having fewer days in the month.
+
+Result: February's revenue was lower than January's for Back Bay and Kendall Square. Seaport first sold more than Kendall Square in the month of May.
+
+4. Coffee continued to grow in June, while Tea revenue decreased.
+
+
+3.2 Prediction
+
+I think the slices will add up to more than 250 considering each respondent can choose up to three reasons.
+
+Result: Slices add up to 553 instead of 250 due to respondents choosing more than one reason. 54% of people chose Coffee quality but in the pie chart, it shows 24.59%
+
+
+3.3 Scatter and Bubble Chart
+
+Most Units Sold: Drip Coffee
+
+Highest Revenue: Latte
+
+Lowest Profit Margins: Food
+
+
+4.2 Prediction
+
+I think three bubbles will be shown.
+
+
+5.2 Gauge and KPI
+
+We missed the mid year revenue target by 0.2% and all the stores missed the June target by an overall 4.9%.
+
+
+Reflection
+
+1. The stacked column chart tells us which store has the highest total revenue. The 100% stacked column chart tells us which category had the highest percentage of revenue for each store.
+
+2. The percentages were wrong because respondents could choose multiple reasons, making the total responses over 250. A pie chart should be used when each value belongs to only one category.
+
+3. For Task 3.3, I created measures to calculate the profit margin. For Task 4.2, I used latitude and longitude instead of city to show each store separately. Both required changes to the data to accurately represent the information needed.
+
+4. I would use a gauge when comparing total revenue to mid year target revenue. I would use KPI to compare June's revenue to the target, along with the change in revenue over time.
+
+5. I used an accessible color palette to accommodate color blind users. I also used different line styles and marker shapes to make it easier to distinguish the different stores. Lastly, I added alt text for screen reading users.
