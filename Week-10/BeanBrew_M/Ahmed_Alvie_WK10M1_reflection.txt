@@ -1,0 +1,144 @@
+1.1 Reading M Code
+
+let // Start of the expression
+    Source = Csv.Document(
+        File.Contents("C:\Users\alvieahmed\Documents\PracticeExercises\Week-10\BeanBrew_M\Pastry_Waste.csv"),
+        [Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]
+    ), // Step 1: Source; comma 1
+    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), // Step 2; comma 2
+    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"date", type date}, {"store_code", type text}, {"item", type text}, {"baked", Int64.Type}, {"sold", Int64.Type}, {"unit_cost", type number}}), // Step 3; comma 3
+    #"Added Custom" = Table.AddColumn(#"Changed Type", "wasted", each [baked] - [sold]) // Step 4
+in // Returns the specified step
+    #"Added Custom"
+
+Returned step: #"Added Custom". It returns the table with the wasted column.
+
+
+1.2 Step Names
+
+A step name needs #"..." when it contains spaces or special characters.
+
+
+1.4 Prediction
+
+I think removing the comma after Baked = 48 will cause a syntax error because M needs commas to separate the steps
+
+
+1.5 Predictions
+
+I think the reversed query will still return 26.25 because M figures out which steps depend on each other. The Applied Steps might become harder to follow or collapse because the steps are out of order.
+
+
+2.1 Data Types
+
+Answer: Number
+SameAnswer: Number
+StoreName: Text
+IsOpen: Logical
+Nothing: Null
+Opened: Date
+OpensAt: Time
+FirstOrder: DateTime
+Shift: Duration
+Hex: Number
+Science: Number
+CodeIsText: Logical
+CodeIsNum: Logical
+
+
+2.2 Prediction
+
+I think Stores{3} will cause an error because the list has three items, and the positions start at 0.
+
+
+2.3 Prediction
+
+I think Total will show an error because the field is named SecondresHalf, but the formula references SecondHalf.
+
+
+2.4 Prediction
+
+I think the table will give an error because the first row has three values, but the table only has two columns.
+
+
+2.5 Text.PadStart
+
+1. Text: The text we want to add characters to.
+2. Length: The total length of the finished text.
+3. Character: What to add at the beginning of the text.
+
+
+2.6 Predictions
+
+I think LazyLab will return 42 because the error is in a step that isn't being used. FromRecord should return 5 and FromList should return 3 because neither one needs the value containing the error.
+
+Deterministic Functions
+
+Function | What it does | Deterministic?
+List.Sum({41, 38, 50}) | Adds three numbers | Deterministic
+Table.RemoveColumns(...) | Removes a column from a table | Deterministic
+DateTime.LocalNow() | Returns the current date and time | Non-deterministic
+Number.Random() | Returns a random number between 0 and 1 | Non-deterministic
+Sql.Database("server", "db") | Reads data from a database | Non-deterministic
+Text.Upper("seaport") | Changes text to capitals | Deterministic
+
+
+2.7 Predictions
+
+A. 14 - Correct
+B. 20 - Correct
+C. 3 - Correct
+D. 47.1458 - Correct
+E. 0.1458 - Correct
+F. Seaport - Correct
+G. FALSE - Correct
+H. TRUE - Correct
+I. TRUE - Correct
+J. Units: 41 - Correct
+
+E is the correct waste percentage because the parentheses subtract before dividing. D divides first, which makes the result much larger.
+
+
+3.2 Prediction
+
+I think Sam's formula will return around 4007% instead of 7.32% because it divides before subtracting.
+
+
+Final PastryWaste M Code
+
+/* PastryWaste: Bean & Brew daily pastry waste, week of 2 March 2026
+   Written by: Alvie Ahmed    Source: Pastry_Waste.csv */
+let
+    // Waste above this share of the bake is flagged RED (Dana: 15%)
+    WasteLimit = 0.15,
+
+    // 1. Read the file and type the columns
+    Source = Csv.Document(
+        File.Contents("C:\Users\alvieahmed\Documents\PracticeExercises\Week-10\BeanBrew_M\Pastry_Waste.csv"),
+        [Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]
+    ),
+    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(#"Promoted Headers", {{"date", type date}, {"store_code", type text}, {"item", type text}, {"baked", Int64.Type}, {"sold", Int64.Type}, {"unit_cost", type number}}),
+
+    // 2. Calculated columns: each row is _ ; [baked] is short for _[baked]
+    #"Added Wasted" = Table.AddColumn(Typed, "wasted", each [baked] - [sold], Int64.Type),
+    #"Added Waste Pct" = Table.AddColumn(#"Added Wasted", "waste_pct", each ([baked] - [sold]) / [baked], Percentage.Type),
+    #"Added Waste Cost" = Table.AddColumn(#"Added Waste Pct", "waste_cost", each [wasted] * [unit_cost], Currency.Type),
+
+    // 3. Flag: if ... then ... else
+    #"Added Flag" = Table.AddColumn(#"Added Waste Cost", "waste_flag", each if [waste_pct] > WasteLimit then "RED" else "GREEN", type text)
+in
+    #"Added Flag"
+
+
+Reflection Questions
+
+1. M works like a spreadsheet because it figures out which calculations depend on others. Reversing the steps still returned the same result, but keeping them in order makes Applied Steps easier to follow.
+
+2. Weeks{0} retrieves the first record in a list, while Week1[Total] retrieves the Total field from a named record. I would use a list when the positions matter and named expressions when I want the code to be easier to read.
+
+3. LazyLab returned 42 because the step containing the error wasn't needed for the result. Lazy evaluation can hide mistakes because an unused step might not show an error until another step uses it.
+
+4. DateTime.LocalNow() is non-deterministic because it returns the current date and time, which changes. Refreshing the same query every morning could return a different result even if the source data stayed the same.
+
+5. WasteLimit keeps the 15% threshold in one place, so changing it updates the flags for every row. The comments explain what each part of the code does so the next person can understand and update it.
