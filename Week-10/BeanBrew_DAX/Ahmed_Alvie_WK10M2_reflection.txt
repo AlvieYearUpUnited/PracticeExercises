@@ -1,0 +1,119 @@
+1.1 Four kinds of calculation and your first formulas
+
+Calculated Column: Table Tools > New column
+
+Measure: Table Tools > New measure
+
+Calculated Table: Table Tools > New table
+
+Row filter: Modeling > Manage roles
+
+
+1.2 Predictions
+
+Formula 2: Error, no ' ' around table with spaces
+
+Formula 3: Works, DAX is not case sensitive
+
+Formula 5: Works, ' ' can be used for table names without spaces or special characters as well
+
+
+1.3 Predictions
+
+A: 13
+B: 12
+C: -4
+D: 4
+E: Q2
+F: False
+G: True
+
+
+1.4 Predictions
+
+A. True plus 2: 3 (Number)
+B. Text plus number: 24 (Number)
+C. Number joined: 1212 (Text)
+D. Next day: 7/5/2026 (Date/time)
+E. Day number: 46207 (Number)
+F. Blank plus 5: 5 (Number)
+G. Is it blank: True (True/False)
+
+1.5 Look up, format and read a formula from the inside out
+
+DATEDIFF(Date1, Date2, Interval)
+
+	Category: Date and Time
+	Returns: Whole Number
+
+SWITCH(Expression, Value, Result, ..., [Else])
+
+	Category: Logical
+	Returns: Single Value
+
+COUNTBLANK(Column)
+
+	Category: Statistical
+	Returns: Whole number
+
+RELATEDTABLE(Table)
+
+	Category: Relationship
+	Returns: Table
+
+
+Five Steps:
+
+	1. Price x Quantity for each row
+	2. SUMX adds the value
+	3. COUNTROWS counts the rows
+	4. DIVIDE divides the totals
+	5. ROUND rounds to 2 decimal places
+
+
+Guide Example Errors:
+
+SUMX only has one argument when it requires two. FILTER uses an IF expression that returns a number instead of a True/False condition. 
+
+
+2.2 Predictions
+
+1. I think the wrong formula will return 167.35 because it subtracts 0.05 instead of applying the 5% discount to the total.
+
+2. I think a blank discount will keep the full sale amount because DAX treats BLANK as 0 in this calculation.
+
+
+3.3 Predictions
+
+1. I think the Net Sales total row will show the sum of the values above it because SUM adds up the revenue
+2. I don't think July will appear because there are no orders placed in July
+
+
+3.5 Predictions
+
+I think Sum of Pct of List will show around 29,830% because PowerBI adds all individual percentages
+
+Average should show around 98%, but it wont match the 97.79% measure because every row is weighted equally.
+
+
+Column or Measure
+
+1. Contact Name: Column, each customer has their own contact name
+2. Late %: Measure, the percentage changes depending on the selected store or month
+3. Shipped Late: Column, each order has its own shipping status and can be used for a slicer
+4. % of Full List Price: Measure, the percentage needs to be calculated using totals based on selected filters.
+5. Category Name: Column, each product belongs to a specific category
+6. Average Days to Ship: Measure, the average changes depending on selected store
+
+
+Reflection Questions
+
+1. C returned -4 because DAX calculated the exponent before the negative sign. D returned 4 because of the parentheses. I would use parentheses to avoid confusion.
+
+2. BLANK was treated as 0, so the sale amount stayed the same. Treating blank customer ratings as 0 would be misleading because those customers never gave a rating.
+
+3. Row context means calculating values using the current row. Units failed because one order can have multiple quantities. RELATED failed because one subcategory can have multiple products.
+
+4. June sales were $24,687.95 by Order Date and $25,467.95 by Ship Date because some orders were placed and shipped in different months. USERELATIONSHIP allows us to calculate sales using Ship Date instead of Order Date.
+
+5. Calculated columns are useful for values calculated for each row. Measures are better for percentages and summaries because they change based on filters. Adding percentages together gave an incorrect result, while the measure calculated the correct percentage.
