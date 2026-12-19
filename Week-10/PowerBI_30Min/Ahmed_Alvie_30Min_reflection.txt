@@ -1,0 +1,37 @@
+Power BI: 30-Minute Sales Dashboard Challenge Reflection
+
+
+Task 2 - Revenue by Region
+
+Prediction: My guess would be that West earned more revenue than Northeast due to it having more orders placed. We're currently not considering average order value per region so this may be wrong.
+
+Result: Northeast earned more revenue than West, even with a lower amount of orders placed. This is due to Northeast having a higher average order value.
+
+
+Task 3 - Revenue by Product Category
+
+Prediction: My guess would be that Accessories would bring in about 15% of total revenue. Although water bottles appear the most on orders, it does not seem like an expensive product, meaning it wouldn't contribute to a high total revenue.
+
+Result: Accessories only contributed 2.90% of total revenue. This is due to water bottles having a lower price than other products, showing that a high number of orders does not automatically contribute to a higher total revenue percentage.
+
+
+Completion Time: 21 minutes, 47 seconds
+
+
+Reflection Questions:
+
+1. When I loaded the data, I checked OrderDate to make sure it was set to Date. This is important because Power BI needs to recognize the column as a date to properly sort and group the data by days, months, or quarters.
+
+2. My prediction was incorrect because Northeast generated more revenue despite having fewer orders than West. This shows that having a higher number of orders does not automatically mean higher revenue, since the average order value can differ between regions.
+
+3. A donut chart worked well because there were only three product categories, making it easy to compare their percentages of total revenue. I wouldn't use a donut chart if there were too many categories, since having too many slices would make it difficult to read and compare the data.
+
+4. A shortened number is better when presenting a quick overview of the data, since it makes large numbers easier to read. However, the full number is better when exact values are needed, especially when comparing financial data or verifying calculations.
+
+5. I think the sales manager might ask which individual products generated the most revenue, since Technology contributed the largest share of total revenue. I would add a bar chart showing revenue by product to compare how much each product contributed to overall sales.
+
+
+
+
+
+ 
