@@ -1,0 +1,50 @@
+PowerBI: Two Page Interactive Report Reflection
+
+
+Task 1 Import, check and name the first page
+
+Prediction: I think March would have the most orders because it is furthest in the year, giving it a chance of growth from the first month.
+
+
+Task 2 Descriptive header and Revenue by Month
+
+Prediction: I do not think February will be the highest-revenue month. Order count does not directly correlate with total revenue, so I would not be surprised if another month has a higher total revenue generated.
+
+Result: February had the lowest total revenue, with $21,624.80. March had the largest total revenue at $47,488.
+
+
+Task 3 Revenue by Region and by Category
+
+Prediction: I believe the revenue increase from February to March was spread across all four regions rather than being caused by one region.
+
+Result: My prediction was incorrect. South contributed $35,096 of March's $47,488 total revenue, meaning it was responsible for most of the increase.
+
+
+Task 4 - Top 3 Products by Revenue
+
+Prediction: I think Water Bottle might be in the top 3 because it appears in the most orders. My guess for second place would be Desk Chair.
+
+Result: Water Bottle did not make the top 3 despite appearing in the most orders. Laptop ranked first, followed by Desk Chair and Monitor.
+
+
+Task 5 - Synced Region Slicer and Page Navigator
+
+Prediction: I think Laptop will remain the highest-revenue product in West because it generated the most revenue overall.
+
+Result: Desk Chair ranked first in West with $5,976.25, followed by Laptop at $5,100 and Monitor at $3,012.
+
+
+Completion Time: 26 minutes, 35 seconds
+
+
+Reflection Questions
+
+1. February had the most orders but the lowest revenue because more orders do not always mean more revenue. The Top 3 chart shows that expensive products like Laptop generated much more revenue than cheaper products.
+
+2. Clicking the South bar only affects visuals on the current page, while selecting South in the slicer filters both pages. I would use the bar for quick comparisons and the slicer to view a specific region across both pages.
+
+3. A line chart makes it easier to see how revenue increases or decreases over time. A pie chart would only show each month's share of total revenue.
+
+4. It shows that different regions have different top-selling products. Even though Laptop earned the most revenue overall, Desk Chair earned more in West.
+
+5. Both headers explain what each page shows and how to interact with it. I think they are clear enough and wouldn't change anything.
