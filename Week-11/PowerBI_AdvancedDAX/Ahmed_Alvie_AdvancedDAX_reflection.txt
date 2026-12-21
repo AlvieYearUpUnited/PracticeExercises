@@ -1,0 +1,51 @@
+Power BI: 35-Minute Advanced DAX Lab Reflection
+
+Task 1 - Filtering by Region
+
+Prediction: My guess would be that East shows 8 rows since there were 8 orders placed in that region.
+
+Result: East showed 7 rows because the two Laptop orders were grouped into one row.
+
+Task 2 - Total Revenue
+
+Prediction: I think multiplying the total quantity by the sum of unit prices would give a much higher revenue than the actual amount.
+
+Result: Wrong Revenue showed $1,098,960 compared to the correct $19,085. This is because it multiplies the totals instead of calculating revenue for each order.
+
+Task 3 - East Revenue
+
+Prediction: I thought the West row would show West's revenue because it was being filtered by region in the table.
+
+Result: It showed East's revenue of $5,560 because CALCULATE specifically filters the measure to East.
+
+Task 4 - Calculated Tables
+
+Prediction: I think FurnitureSales would have 10 rows and 8 columns, including the Revenue column created earlier.
+
+Result: FurnitureSales had 10 rows and 8 columns, including Revenue.
+
+Task 5 - Static RLS
+
+Prediction: I thought East would still show 29.13% of all revenue since the measure uses ALL to remove filters.
+
+Result: It showed 100% because RLS only allows the East region's data to be used in the calculation.
+
+Task 6 - Dynamic RLS
+
+Prediction: I think the report would show blank visuals if my email wasn't included in the Security table.
+
+Result: The visuals were blank when testing without a manager's email. Elena only saw South, and Tom only saw North.
+
+Time Finished: 35 minutes, 33 seconds
+
+Reflection Questions
+
+1. The Region filter from Task 1 only filters the visual, and the user can remove it. EastRegionUser is a security role that restricts the data someone can see, so the manager cannot remove that filter.
+
+2. SUMX calculates Quantity times UnitPrice for each row before adding the results together. SUM(SalesData[Revenue]) would give the same total after creating the Revenue column, but that column takes up extra space in the model because its values are stored.
+
+3. I would use a calculated table when I need to save a specific set of rows for reuse. For example, FurnitureSales keeps only furniture orders, while a measure is better for calculating totals that change with filters.
+
+4. Dynamic RLS uses one role to filter data based on each manager's email instead of creating a separate role for every region. The Security table needs to be kept updated whenever managers or their assigned regions change.
+
+5. The 100% shows that the manager can only see their own region, but it does not show their share of the company's total revenue. To show that percentage, I would use a separate company revenue summary that managers are allowed to access.
