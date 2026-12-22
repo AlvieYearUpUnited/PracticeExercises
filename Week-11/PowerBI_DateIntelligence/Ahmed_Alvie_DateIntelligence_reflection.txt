@@ -1,0 +1,51 @@
+
+Task 1 - Auto Date/Time
+
+Prediction: My guess would be that the table shows 48 rows since we're no longer grouping the orders by year.
+
+Result: The table showed 48 rows since each order was placed on a different date. The total quantity remained the same at 182.
+
+Task 2 - Creating a Date Table
+
+Prediction: My guess would be that the table contains 730 rows since both years have 365 days. December 29, 2025 would fall under FY2026 since the fiscal year ends in June 2026.
+
+Result: The Date table contained 730 rows and December 29, 2025 fell under FY2026.
+
+Task 3 - Active and Inactive Relationships
+
+Prediction: My guess would be that revenue by order date is higher in 2025 since some orders placed near the end of December may not have shipped until January 2026.
+
+Result: Revenue by order date was $15,815, while revenue by ship date was $15,065 for 2025. This was due to a $750 order that was placed in December but shipped in January.
+
+Task 4 - Year-to-Date Revenue
+
+Prediction: My guess would be that Revenue YTD resets in January 2026, while Revenue FYTD would be higher since the fiscal year started in July 2025.
+
+Result: Revenue YTD for January 2026 was $1,350, while Revenue FYTD was $9,490. All three calendar YTD measures returned the same results.
+
+Task 5 - Prior Year Revenue
+
+Prediction: My guess would be that Revenue PY shows blank values for 2025 since we don't have any sales data from 2024.
+
+Result: Revenue PY showed blank values for 2025. Revenue increased by 11.0% from $15,815 in 2025 to $17,550 in 2026.
+
+Task 6 - Role-Playing Date Table
+
+Prediction: My guess would be that the relationship is active since we're using a separate Date table specifically for shipping dates.
+
+Result: The relationship was active because the Ship Date table is separate from the original Date table. The average shipping time across all regions was 3.21 days.
+
+Completion Time: 37 minutes 42 seconds
+
+Reflection Questions:
+
+1. A custom Date table allows us to create additional columns such as Fiscal Year and Is Weekend. It also allows us to use one calendar for multiple date columns.
+
+2. A Date table needs to contain every day so that Power BI can accurately calculate and compare different time periods. Missing dates may cause time intelligence functions to return incorrect results.
+
+3. ALL('Date') removes the existing filters from the Date table, allowing us to look at all dates. MAX('Date'[Date]) identifies the latest date within the current filter context.
+
+4. I would choose role-playing tables since having separate tables for order, ship, and invoice dates would make it easier to filter visuals without having to use USERELATIONSHIP in each measure.
+
+5. I would add an Hour column to SalesData using the time portion of the order timestamp, if available. The Date table would not be appropriate since it contains one row per day rather than one row per hour.
+
