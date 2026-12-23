@@ -1,0 +1,57 @@
+Power BI: 35-Minute Modeling Techniques Lab Reflection
+
+
+Task 1 - Transposing the Table
+
+Prediction: My guess would be that the table contains 5 rows and 9 columns since transposing switches the rows and columns.
+
+Result: The table contained 5 rows and 9 columns. After using the first row as headers, the table contained 4 rows and 9 columns.
+
+
+Task 2 - Unpivot, Split and Fill
+
+Prediction: My guess would be that the table contains 32 rows since we have 4 regions with 8 numerical values each.
+
+Result: The table contained 32 rows after unpivoting. Each region now had 8 separate rows containing its revenue and unit targets.
+
+
+Task 3 - Cleaning and Pivoting the Targets
+
+Prediction: My guess would be that removing the Total rows before using Fill Down would prevent us from identifying which values belonged to Revenue and Units.
+
+Result: The Total rows contained the information needed to fill in the null values. After using Fill Down, I was able to remove the Total rows and pivot the data into a table containing 12 rows and 4 columns.
+
+
+Task 4 - Importing a Folder
+
+Prediction: My guess would be that Power Query displays 4 rows since we're importing a folder containing 4 separate Excel files.
+
+Result: Power Query displayed 4 rows, each containing information about a different regional file. The 30 individual orders were not visible yet.
+
+
+Task 5 - Creating a Custom Function
+
+Prediction: My guess would be that we could identify which region each order came from by extracting the region from the original file name.
+
+Result: I was able to extract the region from each file name using the underscore as a delimiter. After expanding the Orders column, the table contained 30 orders with their corresponding regions.
+
+
+Task 6 - Revenue Against Target
+
+Prediction: My guess would be that South and West missed their revenue targets based on their total revenue compared to their assigned targets.
+
+Result: South and West missed their targets at 98.4% and 91.4%, respectively. East and North exceeded their targets. Overall, total revenue was $19,085, which was $115 below the target of $19,200.
+
+Time 
+
+Reflection Questions
+
+1. Transpose switches the rows and columns of a table. Unpivot takes multiple columns and turns them into rows, while Pivot takes the different values in a column and turns them into separate columns.
+
+2. Revenue Target would show $38,400 since we would be counting the revenue targets twice. This is because the total for each region already includes the targets for each category
+
+3. I wouldn't need to change any of the steps since transposing the table would turn the new region into an additional row. The same steps would then apply to that region as well.
+
+4. Creating a custom function saves time since I don't have to manually clean each file every time a new one is added. One issue that could come up is if a region changes its file layout, the function may end up removing the wrong row.
+
+5. We should use Region from the Regions table since it's connected to both Sales and Targets. If we used Region from Sales, we would only be filtering the sales data and would end up seeing the same overall revenue target for each region.
