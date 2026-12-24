@@ -1,0 +1,20 @@
+FitZone - Data Cleaning Log
+
+Issue: In-Store dates stored as serial numbers | Solution: Changed data type to Date
+
+Issue: Online Orders date split into Year, Month and Day | Solution: Created custom Date column using #date(), removed original three columns
+
+Issue: Missing Category values | Solution: Replaced null values with "Uncategorized" to keep transactions and total revenue working
+
+Issue: Negative Unit Prices | Solution: Used Absolute Value (Scientific) to correct prices. Assuming negative signs were data entry errors.
+
+Issue: Store ID containing N/A | Solution: Replaced N/A with null and created Store ID Status column to flag unknown stores
+
+Issue: TXT file using nonstandard delimiter | Solution: Used pipe delimiter (|), removed unnecessary rows, promoted headers and renamed the Product ID column.
+
+Issue: Sale Amount column was empty | Solution: Recreated the column by multiplying Unit Price by Units Sold 
+
+Issue: Monetary columns using decimal format | Solution: Changed monetary columns to Fixed Decimal
+
+Issue: Brand & Top Endorser columns returned null values after merging | Solution: Used Trim and Clean on FitZone_Product_Reference[Product ID]
+
